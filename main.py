@@ -5,6 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build
 
 if __name__ == "__main__":
-    out = "/output/entry.png" if os.path.isdir("/output") else os.path.join(
+    _od = os.environ.get("MAKEFUN_OUTPUT_DIR") or ("/output" if os.path.isdir("/output") else None)
+    out = os.path.join(_od, "entry.png") if _od else os.path.join(
         os.path.dirname(os.path.abspath(__file__)), "entry.png")
     print(build.main(out))

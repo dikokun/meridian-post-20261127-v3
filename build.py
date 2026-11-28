@@ -19,12 +19,16 @@ CRIMSON = (176, 42, 48)
 GOLD = (233, 190, 92)
 GRAY = (96, 100, 108)
 
-FD = "/usr/share/fonts/truetype"
-F_SERIF_BLACK = f"{FD}/noto/NotoSerifDisplay-Black.ttf"
-F_SERIF_B = f"{FD}/liberation/LiberationSerif-Bold.ttf"
-F_SERIF_I = f"{FD}/liberation/LiberationSerif-Italic.ttf"
-F_SANS = f"{FD}/liberation/LiberationSans-Regular.ttf"
-F_SANS_B = f"{FD}/liberation/LiberationSans-Bold.ttf"
+FD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
+_SYSFD = "/usr/share/fonts/truetype"
+def _fp(name, sysrel):
+    p = os.path.join(FD, name)
+    return p if os.path.exists(p) else f"{_SYSFD}/{sysrel}"
+F_SERIF_BLACK = _fp("NotoSerifDisplay-Black.ttf", "noto/NotoSerifDisplay-Black.ttf")
+F_SERIF_B = _fp("LiberationSerif-Bold.ttf", "liberation/LiberationSerif-Bold.ttf")
+F_SERIF_I = _fp("LiberationSerif-Italic.ttf", "liberation/LiberationSerif-Italic.ttf")
+F_SANS = _fp("LiberationSans-Regular.ttf", "liberation/LiberationSans-Regular.ttf")
+F_SANS_B = _fp("LiberationSans-Bold.ttf", "liberation/LiberationSans-Bold.ttf")
 
 _cache = {}
 def F(path, size):

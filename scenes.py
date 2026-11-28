@@ -509,7 +509,11 @@ def sc_oslo(w, h):
     sw, sh = w * 0.355, h * 0.30
     sx, sy = w * 0.615, h * 0.05
     R(d, (sx, sy, sx + sw, sy + sh), None, (196, 30, 36), 2)
-    fnt = ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", int(11 * SS))
+    import os as _os
+    _fp512 = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "fonts", "LiberationSans-Bold.ttf")
+    if not _os.path.exists(_fp512):
+        _fp512 = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
+    fnt = ImageFont.truetype(_fp512, int(11 * SS))
     txt = "CANCELLED"
     twd = d.textlength(txt, font=fnt)
     d.text((sx * SS + (sw * SS - twd) / 2, sy * SS + (sh * SS - 11 * SS) / 2), txt,
